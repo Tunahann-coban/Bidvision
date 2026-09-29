@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.config import settings
+from app.routers import auth
 
 app = FastAPI(
     title="BidVision API",
@@ -9,6 +10,8 @@ app = FastAPI(
     redoc_url=None,
     openapi_url="/openapi.json" if settings.enable_docs else None,
 )
+
+app.include_router(auth.router)
 
 
 @app.get("/api/health")
