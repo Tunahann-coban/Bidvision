@@ -1,0 +1,40 @@
+# ---------- Sırlar: asla repoya girmez ----------
+# Gerçek parolaların ve anahtarların durduğu dosya
+.env
+# .env.local, .env.production gibi türevleri de kapsar
+.env.*
+# İstisna: şablon dosyası repoya girsin (içinde gerçek sır yok)
+!.env.example
+# Sertifika ve anahtar dosyaları
+*.pem
+*.key
+
+# ---------- Veri ve model ağırlıkları ----------
+# Fotoğraflar ve SQLite veritabanı dosyası burada duracak
+data/
+# PyTorch / Ultralytics model ağırlıkları
+*.pt
+*.pth
+*.onnx
+*.safetensors
+# Ultralytics'in eğitim çıktıları klasörü
+runs/
+
+# ---------- Python ----------
+# Python'un otomatik ürettiği önbellek dosyaları
+__pycache__/
+*.pyc
+# Sanal ortam (bir sonraki adımda oluşturacağız)
+.venv/
+.pytest_cache/
+
+# ---------- Node / frontend ----------
+# npm install ile yeniden üretilebilen on binlerce dosya
+node_modules/
+# Derlenmiş frontend çıktısı
+dist/
+
+# ---------- Editör ve işletim sistemi ----------
+.vscode/
+.DS_Store
+Thumbs.db
